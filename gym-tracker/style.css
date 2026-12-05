@@ -1,0 +1,244 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #0B2B26 0%, #051F20 100%);
+    background-attachment: fixed;
+    color: #DAF1DE;
+    padding: 16px 16px 96px;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+header {
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #8EB69B;
+}
+
+/* Блок личной цели и мотивационной цитаты */
+.motivation-box {
+    background-color: #163832;
+    border-left: 3px solid #8EB69B;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    box-shadow: 0 4px 12px rgba(5, 31, 32, 0.4);
+}
+
+.goal-row {
+    font-size: 13px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #235347;
+    cursor: pointer;
+}
+
+.goal-label {
+    color: #8EB69B;
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+#user-goal {
+    color: #DAF1DE;
+    font-weight: 600;
+}
+
+.quote-text {
+    font-size: 13px;
+    color: #8EB69B;
+    font-style: italic;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+/* Вкладки дней */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+}
+
+.tab {
+    background-color: #0B2B26;
+    color: #8EB69B;
+    border: 1px solid #235347;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.tab.active {
+    background-color: #8EB69B;
+    border-color: #8EB69B;
+    color: #051F20;
+    font-weight: 800;
+}
+
+/* Карточки упражнений */
+.card {
+    background-color: #163832;
+    border: 1px solid #235347;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(5, 31, 32, 0.3);
+}
+
+.card h2 {
+    font-size: 18px;
+    color: #DAF1DE;
+    margin-bottom: 8px;
+}
+
+/* Перекрашиваем зелёный текст плана внутри карточек и кнопку завершения в эту же палитру */
+.card p {
+    color: #8EB69B !important;
+}
+
+#cards-box > button {
+    background-color: #8EB69B !important;
+    color: #051F20 !important;
+    border-radius: 14px !important;
+}
+
+.set-row {
+    display: grid;
+    grid-template-columns: 35px 1fr 1fr 44px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.set-row span {
+    color: #8EB69B;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.set-row input {
+    width: 100%;
+    background-color: #051F20;
+    border: 1px solid #235347;
+    border-radius: 10px;
+    padding: 10px;
+    color: #DAF1DE;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.set-row input::placeholder {
+    color: #8EB69B;
+    opacity: 0.55;
+}
+
+.set-row input:focus {
+    outline: none;
+    border-color: #8EB69B;
+}
+
+.check-btn {
+    height: 42px;
+    background-color: #051F20;
+    border: 1px solid #235347;
+    border-radius: 10px;
+    color: #8EB69B;
+    font-size: 18px;
+    transition: 0.15s;
+}
+
+.check-btn.done {
+    background-color: #8EB69B;
+    border-color: #8EB69B;
+    color: #051F20;
+    font-weight: bold;
+}
+
+/* Карта мышц */
+.body-views {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+}
+
+.body-svg {
+    width: 48%;
+    max-width: 170px;
+    height: auto;
+}
+
+.base-part {
+    fill: #0B2B26;
+}
+
+.muscle {
+    fill: #235347;
+    stroke: #051F20;
+    stroke-width: 1.5;
+    transition: fill 0.3s ease;
+}
+
+.muscle.worked {
+    fill: #DAF1DE;
+}
+
+/* Панель таймера внизу экрана */
+.timer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(11, 43, 38, 0.95);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #235347;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 480px;
+    margin: 0 auto;
+    z-index: 100;
+}
+
+.timer-display {
+    font-size: 24px;
+    font-weight: 800;
+    color: #DAF1DE;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.t-btn {
+    background-color: #051F20;
+    border: 1px solid #235347;
+    color: #DAF1DE;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.t-btn:active {
+    background-color: #8EB69B;
+    color: #051F20;
+}
