@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY WORKOUTS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MY WORKOUTS</h1>
+        
+        <div class="motivation-box">
+            <div class="goal-row" onclick="editGoal()">
+                <span class="goal-label">🎯 MY GOAL:</span>
+                <span id="user-goal">Become stronger than yesterday (tap to edit)</span>
+            </div>
+            <p class="quote-text" id="daily-quote" onclick="nextQuote()">"Listen to yourself — and one day it will happen."</p>
+        </div>
+    </header>
+
+    <nav class="tabs" id="tabs-box"></nav>
+
+    <main id="cards-box"></main>
+
+    <section class="card" id="muscle-map-box" style="margin-top: 16px;">
+        <h2 style="text-align: center; margin-bottom: 4px;">Worked Today</h2>
+        <p id="worked-list" style="text-align: center; color: #8EB69B; font-size: 13px; margin-bottom: 16px;">
+            Check off sets to see worked muscles
+        </p>
+
+        <div class="body-views">
+            <!-- FRONT VIEW -->
+            <svg viewBox="0 0 160 320" class="body-svg">
+                <text x="80" y="16" fill="#8EB69B" font-size="11" text-anchor="middle">FRONT</text>
+                <circle cx="80" cy="40" r="14" class="base-part"/>
+                <rect x="74" y="54" width="12" height="10" class="base-part"/>
+                <path id="m-shoulders-f" class="muscle" d="M52,66 Q40,70 42,88 L54,84 Z M108,66 Q120,70 118,88 L106,84 Z"/>
+                <path id="m-chest" class="muscle" d="M55,66 L79,66 L79,94 Q62,94 55,84 Z M105,66 L81,66 L81,94 Q98,94 105,84 Z"/>
+                <path id="m-biceps" class="muscle" d="M42,90 L52,90 L50,122 L39,120 Z M118,90 L108,90 L110,122 L121,120 Z"/>
+                <path d="M39,124 L49,124 L44,162 L35,160 Z M121,124 L111,124 L116,162 L125,160 Z" class="base-part"/>
+                <rect x="62" y="96" width="36" height="54" rx="6" class="base-part"/>
+                <path id="m-quads" class="muscle" d="M56,154 L78,154 L76,222 L58,222 Z M104,154 L82,154 L84,222 L102,222 Z"/>
+                <circle cx="67" cy="230" r="7" class="base-part"/>
+                <circle cx="93" cy="230" r="7" class="base-part"/>
+                <path d="M59,240 L75,240 L72,295 L61,295 Z M101,240 L85,240 L88,295 L99,295 Z" class="base-part"/>
+            </svg>
+
+            <!-- BACK VIEW -->
+            <svg viewBox="0 0 160 320" class="body-svg">
+                <text x="80" y="16" fill="#8EB69B" font-size="11" text-anchor="middle">BACK</text>
+                <circle cx="80" cy="40" r="14" class="base-part"/>
+                <rect x="74" y="54" width="12" height="10" class="base-part"/>
+                <path id="m-shoulders-b" class="muscle" d="M52,66 Q40,70 42,88 L54,84 Z M108,66 Q120,70 118,88 L106,84 Z"/>
+                <path id="m-back" class="muscle" d="M55,66 L105,66 L98,136 L62,136 Z"/>
+                <path id="m-triceps" class="muscle" d="M42,90 L52,90 L50,122 L39,120 Z M118,90 L108,90 L110,122 L121,120 Z"/>
+                <path d="M39,124 L49,124 L44,162 L35,160 Z M121,124 L111,124 L116,162 L125,160 Z" class="base-part"/>
+                <path d="M56,140 L104,140 L104,174 L56,174 Z" class="base-part"/>
+                <path id="m-hamstrings" class="muscle" d="M57,178 L78,178 L76,225 L59,225 Z M103,178 L82,178 L84,225 L101,225 Z"/>
+                <path id="m-calves" class="muscle" d="M59,235 L75,235 L73,290 L61,290 Z M101,235 L85,235 L87,290 L99,290 Z"/>
+            </svg>
+        </div>
+    </section>
+
+    <div class="timer-bar">
+        <div>
+            <div style="font-size: 11px; color: #8EB69B;">REST</div>
+            <div class="timer-display" id="timer">00:00</div>
+        </div>
+        <div class="timer-controls">
+            <button class="t-btn" onclick="startTimer(60)">1:00</button>
+            <button class="t-btn" onclick="startTimer(90)">1:30</button>
+            <button class="t-btn" onclick="startTimer(120)">2:00</button>
+            <button class="t-btn" onclick="stopTimer()" style="color: #ff6b6b;">✕</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
